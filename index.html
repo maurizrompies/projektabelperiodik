@@ -3,101 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TabelPeriodik_IbnuMauriz_10126275 — Sistem Tabel Periodik</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <title>TabelPeriodik_10126275_Ibnu Mauriz Perdana</title>
   <style>
     :root {
       --bg: #0b1020;
-      --surface: #131b33;
-      --surface-2: #1b2647;
+      --surface: #121a31;
+      --surface-2: #182342;
       --text: #eef2ff;
-      --muted: #a5b4fc;
+      --muted: #9fb0d9;
       --accent: #38bdf8;
-      --accent-2: #a78bfa;
-      --ok: #34d399;
-      --warn: #fbbf24;
-      --err: #fb7185;
-      --border: rgba(148, 163, 184, 0.22);
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 16px;
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top right, #1e1b4b, var(--bg) 55%);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1b2a56, var(--bg) 55%);
       color: var(--text);
-      min-height: 100vh;
+      line-height: 1.6;
     }
+
+    /* Header & Nav */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40;
       backdrop-filter: blur(12px);
       background: rgba(11, 16, 32, 0.85);
       border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .brand { font-weight: 700; letter-spacing: 0.3px; color: var(--accent); }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    nav button {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: 0.15s;
-    }
-    nav button:hover { border-color: var(--accent); }
-    nav button.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #071022;
+    .brand {
       font-weight: 700;
-      border-color: transparent;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
-    section.page { display: none; animation: fadeIn 0.2s ease; }
-    section.page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .brand span { color: var(--accent); }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { color: var(--text); background: var(--surface); }
+    .nav-btn.active {
+      color: #061224;
+      background: var(--accent);
+      font-weight: 700;
+    }
 
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    section.page { display: none; animation: fadeIn 0.25s ease; }
+    section.page.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero / Identitas */
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.18);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
+    h2 { margin: 0 0 14px; font-size: 1.45rem; }
+    h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    p { margin: 0 0 12px; color: var(--muted); }
+
+    .identity-card {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .id-box {
+      background: rgba(11, 16, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .id-box small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .id-box strong { font-size: 1rem; color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 18px;
-    }
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      margin-bottom: 8px;
     }
 
-    /* Simulasi Tabel Periodik */
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
-    .controls button, .btn {
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .btn {
+      background: var(--accent);
+      color: #051120;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.secondary {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
     }
-    .controls button.active, .btn.primary {
-      background: var(--accent);
-      color: #061020;
-      font-weight: 700;
-      border-color: transparent;
+
+    /* Periodic Table */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
     }
     .pt-grid {
       display: grid;
@@ -109,336 +176,192 @@
     .el {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 6px;
       cursor: pointer;
-      text-align: left;
-      transition: transform 0.12s, border-color 0.12s;
+      transition: 0.15s;
+      min-height: 74px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .el:hover { transform: translateY(-2px); border-color: var(--accent); }
     .el.dim { opacity: 0.22; }
-    .el .num { font-size: 10px; color: var(--muted); }
-    .el .sym { font-size: 16px; font-weight: 700; line-height: 1.1; }
-    .el .name { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .blk-s { border-top: 3px solid #38bdf8; }
-    .blk-p { border-top: 3px solid #34d399; }
-    .blk-d { border-top: 3px solid #fbbf24; }
+    .el .num { font-size: 0.68rem; color: var(--muted); }
+    .el .sym { font-size: 1.05rem; font-weight: 800; text-align: center; }
+    .el .name { font-size: 0.62rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .cat-nonmetal { border-top: 3px solid #38bdf8; }
+    .cat-noble { border-top: 3px solid #c084fc; }
+    .cat-alkali { border-top: 3px solid #fb7185; }
+    .cat-alkaline { border-top: 3px solid #fbbf24; }
+    .cat-metalloid { border-top: 3px solid #34d399; }
+    .cat-transition { border-top: 3px solid #60a5fa; }
+    .cat-post { border-top: 3px solid #a3e635; }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.75);
-      display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; max-width: 440px; width: 100%; padding: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
     }
 
     /* Soal & Kuis */
-    .qa-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    .qa-item:last-child { border-bottom: none; }
-    .answer { display: none; margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(52, 211, 153, 0.12); color: #a7f3d0; font-size: 14px; }
-    .answer.show { display: block; }
-    .quiz-opt {
-      display: block; width: 100%; text-align: left; margin: 6px 0;
-      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); cursor: pointer;
+    .soal-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
     }
-    .quiz-opt.correct { border-color: var(--ok); background: rgba(52, 211, 153, 0.18); }
-    .quiz-opt.wrong { border-color: var(--err); background: rgba(251, 113, 133, 0.18); }
-    .muted { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
+    details {
+      margin-top: 10px;
+      background: rgba(11, 16, 32, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+    .option-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 7px 0;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .option-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.18); }
+    .option-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.18); }
+
+    .chart-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 16px;
+    }
+    svg { width: 100%; height: 240px; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Sistem Tabel Periodik</div>
-    <nav id="nav">
-      <button data-page="pendahuluan" class="active">1. Pendahuluan</button>
-      <button data-page="teori">2. Teori</button>
-      <button data-page="simulasi">3. Simulasi</button>
-      <button data-page="soal">4. Contoh Soal</button>
-      <button data-page="kuis">5. Kuis</button>
-      <button data-page="kesimpulan">6. Kesimpulan</button>
-    </nav>
+    <div class="nav-wrap">
+      <div class="brand">⚛️ Sistem <span>Tabel Periodik</span></div>
+      <nav id="nav">
+        <button class="nav-btn active" data-page="pendahuluan">1. Pendahuluan</button>
+        <button class="nav-btn" data-page="teori">2. Teori</button>
+        <button class="nav-btn" data-page="simulasi">3. Simulasi</button>
+        <button class="nav-btn" data-page="soal">4. Contoh Soal</button>
+        <button class="nav-btn" data-page="kuis">5. Kuis</button>
+        <button class="nav-btn" data-page="kesimpulan">6. Kesimpulan</button>
+      </nav>
+    </div>
   </header>
 
   <main>
     <!-- 1. PENDAHULUAN -->
     <section id="pendahuluan" class="page active">
-      <div class="card">
-        <span class="pill">Presentasi Interaktif • Sistem Informasi</span>
-        <h1>Sistem Tabel Periodik</h1>
-        <p class="muted">
-          Mengorganisasikan 118 unsur kimia beserta atributnya menjadi sistem informasi yang terstruktur, mudah ditelusuri, dan divisualisasikan secara interaktif.
+      <div class="hero">
+        <div class="badge">Presentasi Interaktif • Sistem Informasi</div>
+        <h1>Sistem Tabel Periodik sebagai Basis Pengetahuan Kimia</h1>
+        <p>
+          Representasi digital interaktif mengenai pengorganisasian unsur kimia beserta sifat keperiodikannya
+          sebagai studi kasus perancangan sistem informasi terstruktur.
         </p>
-        <div class="identity-bar">
-          <input id="idNama" placeholder="Nama Lengkap" />
-          <input id="idNim" placeholder="NIM" />
-          <input id="idKelas" placeholder="Kelas" />
+        <div class="identity-card">
+          <div class="id-box"><small>Nama Lengkap</small><strong>Ibnu Mauriz Perdana</strong></div>
+          <div class="id-box"><small>NPM</small><strong>10126275</strong></div>
+          <div class="id-box"><small>Kelas</small><strong>1KA05</strong></div>
         </div>
-        <p class="muted" id="idPreview" style="margin-top:10px;color:var(--accent);"></p>
+        <div class="cta-row">
+          <button class="btn" onclick="goPage('simulasi')">Buka Simulasi Tabel Periodik</button>
+          <button class="btn secondary" onclick="goPage('kuis')">Mulai Kuis Interaktif</button>
+        </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-3">
+        <div class="card">
+          <h3>Latar Belakang</h3>
+          <p>118 unsur kimia memiliki atribut berbeda (nomor atom, massa, konfigurasi, keelektronegatifan). Tanpa skema indeks, pencarian data akan tidak efisien.</p>
+        </div>
         <div class="card">
           <h3>Sejarah Singkat</h3>
-          <ul class="muted">
-            <li><strong>Döbereiner (1829):</strong> Kelompok Triade.</li>
-            <li><strong>Newlands (1864):</strong> Hukum Oktaf.</li>
-            <li><strong>Mendeleev (1869):</strong> Tabel periodik berdasarkan massa atom & prediksi unsur kosong.</li>
-            <li><strong>Moseley (1913):</strong> Pengurutan modern berdasarkan nomor atom (proton).</li>
-          </ul>
+          <p>Dimulai dari Triade Döbereiner (1829), Oktaf Newlands (1864), hingga Tabel Periodik Dmitri Mendeleev (1869) yang disempurnakan dengan nomor atom oleh Henry Moseley.</p>
         </div>
         <div class="card">
           <h3>Tujuan Pembelajaran</h3>
-          <ul class="muted">
-            <li>Memahami golongan, periode, blok s-p-d-f, dan konfigurasi elektron.</li>
-            <li>Menganalisis tren sifat keperiodikan unsur.</li>
-            <li>Mengaitkan klasifikasi unsur dengan basis data & penyajian informasi.</li>
-          </ul>
+          <p>Memahami struktur golongan/periode, tren keperiodikan, simulasi interaktif, pemecahan soal bertahap, dan analogi pemodelan data Sistem Informasi.</p>
         </div>
       </div>
     </section>
 
     <!-- 2. TEORI -->
     <section id="teori" class="page">
-      <div class="card">
-        <h2>Struktur Tabel Periodik</h2>
-        <div class="grid-2">
-          <div>
-            <h3>Golongan & Periode</h3>
-            <p class="muted"><strong>Golongan (1–18):</strong> kolom vertikal, mencerminkan kemiripan elektron valensi. <strong>Periode (1–7):</strong> baris horizontal, menunjukkan jumlah kulit elektron utama.</p>
-          </div>
-          <div>
-            <h3>Blok s, p, d, f</h3>
-            <p class="muted">Dikelompokkan berdasarkan subkulit terakhir terisi: blok s (golongan 1–2 & He), blok p (13–18), blok d (logam transisi), dan blok f (lantanida/aktinida).</p>
-          </div>
+      <h2>2. Teori Struktur & Sifat Keperiodikan</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Struktur Tabel Periodik</h3>
+          <p><strong>Golongan (Kolom vertikal):</strong> Menunjukkan kemiripan sifat valensi (1A–8A / 1–18).</p>
+          <p><strong>Periode (Baris horizontal):</strong> Menunjukkan jumlah kulit elektron utama (1–7).</p>
+          <p><strong>Blok s, p, d, f:</strong> Pengelompokan berdasarkan subkulit terakhir pengisian elektron.</p>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>Sifat Keperiodikan & Konfigurasi Elektron</h2>
-        <ul class="muted">
-          <li><strong>Jari-jari atom:</strong> turun dalam golongan membesar; ke kanan dalam periode mengecil.</li>
-          <li><strong>Energi ionisasi:</strong> cenderung naik ke kanan, turun ke bawah.</li>
-          <li><strong>Afinitas elektron & Elektronegativitas:</strong> umumnya meningkat ke kanan atas (F tertinggi).</li>
-          <li><strong>Konfigurasi elektron:</strong> mengikuti aturan Aufbau, Pauli, dan Hund (contoh: Na [Z=11] = 1s² 2s² 2p⁶ 3s¹).</li>
-        </ul>
+        <div class="card">
+          <h3>Konfigurasi Elektron</h3>
+          <p>Mengikuti aturan <strong>Aufbau</strong> (energi terendah dulu), <strong>Pauli</strong> (maksimal 2 elektron berlawanan spin per orbital), dan <strong>Hund</strong> (isi orbital kosong secara tunggal sebelum berpasangan).</p>
+          <p>Contoh: Karbon (Z=6) &rarr; <code>1s² 2s² 2p²</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Jari-Jari Atom & Energi Ionisasi</h3>
+          <p><strong>Jari-jari atom:</strong> Turun dalam satu golongan (tambah kulit), mengecil ke kanan dalam satu periode (tarikan inti meningkat).</p>
+          <p><strong>Energi ionisasi:</strong> Energi minimum melepas elektron; cenderung naik ke kanan dan turun ke bawah.</p>
+        </div>
+        <div class="card">
+          <h3>Afinitas Elektron & Keelektronegatifan</h3>
+          <p><strong>Afinitas elektron:</strong> Perubahan energi saat menerima elektron.</p>
+          <p><strong>Keelektronegatifan:</strong> Kemampuan atom menarik pasangan elektron ikatan (puncak: Fluor).</p>
+        </div>
       </div>
     </section>
 
     <!-- 3. SIMULASI -->
     <section id="simulasi" class="page">
-      <div class="card">
-        <h2>Tabel Periodik Interaktif (Sampel Terkoordinat)</h2>
-        <div class="controls" id="filterBar">
-          <button data-filter="all" class="active">Semua</button>
-          <button data-filter="s">Blok s</button>
-          <button data-filter="p">Blok p</button>
-          <button data-filter="d">Blok d</button>
-          <a class="btn" href="https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html" target="_blank" rel="noopener">Buka Simulasi PhET: Build an Atom</a>
-        </div>
-        <div class="pt-grid" id="ptGrid"></div>
+      <h2>3. Simulasi Interaktif Tabel Periodik & Tren</h2>
+      <div class="controls">
+        <input id="searchInput" type="text" placeholder="Cari nama, simbol, atau nomor atom..." />
+        <select id="catFilter">
+          <option value="all">Semua Kategori</option>
+          <option value="nonmetal">Nonlogam</option>
+          <option value="noble">Gas Mulia</option>
+          <option value="alkali">Logam Alkali</option>
+          <option value="alkaline">Alkali Tanah</option>
+          <option value="metalloid">Metaloid</option>
+          <option value="transition">Logam Transisi</option>
+          <option value="post">Pasca-Transisi</option>
+        </select>
       </div>
+      <div id="ptGrid" class="pt-grid"></div>
 
-      <div class="card">
-        <h2>Grafik Tren Keperiodikan (Jari-Jari Atom & Elektronegativitas)</h2>
-        <canvas id="trendChart" height="110"></canvas>
-      </div>
-    </section>
-
-    <!-- 4. CONTOH SOAL -->
-    <section id="soal" class="page">
-      <div class="card">
+      <div class="chart-wrap">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <h2>10 Contoh Soal & Pembahasan</h2>
-          <button class="btn primary" id="toggleAllAnswers">Tampilkan / Sembunyikan Semua</button>
-        </div>
-        <div id="soalList"></div>
-      </div>
-    </section>
-
-    <!-- 5. KUIS -->
-    <section id="kuis" class="page">
-      <div class="card">
-        <h2>Kuis Interaktif (5 Pertanyaan)</h2>
-        <div id="quizContainer"></div>
-        <p id="quizScore" style="font-weight:700;color:var(--accent);margin-top:14px;"></p>
-      </div>
-    </section>
-
-    <!-- 6. KESIMPULAN -->
-    <section id="kesimpulan" class="page">
-      <div class="card">
-        <h2>Kesimpulan & Kaitan dengan Sistem Informasi</h2>
-        <p class="muted">
-          Tabel periodik membuktikan bahwa data kompleks (118 unsur) menjadi bernilai tinggi ketika memiliki <strong>primary key</strong> (nomor atom), <strong>skema relasi</strong> (golongan/periode), serta <strong>UI bertingkat</strong> (filter, grafik tren, dan modal detail) untuk mencegah <em>cognitive overload</em>.
-        </p>
-        <p class="muted"><strong>Format file:</strong> <code>TabelPeriodik_NIM_Nama</code> (pastikan akses link publik aktif saat dikumpulkan).</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- Modal Detail Unsur -->
-  <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <h3 id="mTitle" style="margin-top:0;"></h3>
-      <p class="muted" id="mBody"></p>
-      <button class="btn primary" id="mClose">Tutup</button>
-    </div>
-  </div>
-
-  <script>
-    // Navigasi halaman
-    const navButtons = document.querySelectorAll("nav button");
-    const pages = document.querySelectorAll("section.page");
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        navButtons.forEach((b) => b.classList.remove("active"));
-        pages.forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.page).classList.add("active");
-      });
-    });
-
-    // Identitas halaman 1
-    const inputs = ["idNama", "idNim", "idKelas"].map((id) => document.getElementById(id));
-    const renderIdentity = () => {
-      const [n, nim, k] = inputs.map((i) => i.value.trim());
-      document.getElementById("idPreview").textContent =
-        (n || nim || k) ? `Identitas: ${n || "-"} | NIM: ${nim || "-"} | Kelas: ${k || "-"}` : "";
-    };
-    inputs.forEach((i) => i.addEventListener("input", renderIdentity));
-
-    // Data unsur (row = periode 1..7, col = golongan 1..18)
-    const elements = [
-      { z: 1, sym: "H", name: "Hidrogen", row: 1, col: 1, blk: "s", radius: 53, en: 2.20, cfg: "1s¹" },
-      { z: 2, sym: "He", name: "Helium", row: 1, col: 18, blk: "s", radius: 31, en: 0, cfg: "1s²" },
-      { z: 3, sym: "Li", name: "Litium", row: 2, col: 1, blk: "s", radius: 167, en: 0.98, cfg: "[He] 2s¹" },
-      { z: 4, sym: "Be", name: "Berilium", row: 2, col: 2, blk: "s", radius: 112, en: 1.57, cfg: "[He] 2s²" },
-      { z: 6, sym: "C", name: "Karbon", row: 2, col: 14, blk: "p", radius: 77, en: 2.55, cfg: "[He] 2s² 2p²" },
-      { z: 7, sym: "N", name: "Nitrogen", row: 2, col: 15, blk: "p", radius: 75, en: 3.04, cfg: "[He] 2s² 2p³" },
-      { z: 8, sym: "O", name: "Oksigen", row: 2, col: 16, blk: "p", radius: 73, en: 3.44, cfg: "[He] 2s² 2p⁴" },
-      { z: 9, sym: "F", name: "Fluor", row: 2, col: 17, blk: "p", radius: 71, en: 3.98, cfg: "[He] 2s² 2p⁵" },
-      { z: 11, sym: "Na", name: "Natrium", row: 3, col: 1, blk: "s", radius: 190, en: 0.93, cfg: "[Ne] 3s¹" },
-      { z: 12, sym: "Mg", name: "Magnesium", row: 3, col: 2, blk: "s", radius: 145, en: 1.31, cfg: "[Ne] 3s²" },
-      { z: 13, sym: "Al", name: "Aluminium", row: 3, col: 13, blk: "p", radius: 118, en: 1.61, cfg: "[Ne] 3s² 3p¹" },
-      { z: 17, sym: "Cl", name: "Klor", row: 3, col: 17, blk: "p", radius: 79, en: 3.16, cfg: "[Ne] 3s² 3p⁵" },
-      { z: 18, sym: "Ar", name: "Argon", row: 3, col: 18, blk: "p", radius: 71, en: 0, cfg: "[Ne] 3s² 3p⁶" },
-      { z: 19, sym: "K", name: "Kalium", row: 4, col: 1, blk: "s", radius: 243, en: 0.82, cfg: "[Ar] 4s¹" },
-      { z: 20, sym: "Ca", name: "Kalsium", row: 4, col: 2, blk: "s", radius: 194, en: 1.00, cfg: "[Ar] 4s²" },
-      { z: 26, sym: "Fe", name: "Besi", row: 4, col: 8, blk: "d", radius: 156, en: 1.83, cfg: "[Ar] 3d⁶ 4s²" },
-      { z: 29, sym: "Cu", name: "Tembaga", row: 4, col: 11, blk: "d", radius: 145, en: 1.90, cfg: "[Ar] 3d¹⁰ 4s¹" }
-    ];
-
-    const ptGrid = document.getElementById("ptGrid");
-    const modal = document.getElementById("modalBackdrop");
-    elements.forEach((el) => {
-      const btn = document.createElement("button");
-      btn.className = `el blk-${el.blk}`;
-      btn.dataset.blk = el.blk;
-      btn.style.gridRow = el.row;
-      btn.style.gridColumn = el.col;
-      btn.innerHTML = `<div class="num">${el.z}</div><div class="sym">${el.sym}</div><div class="name">${el.name}</div>`;
-      btn.addEventListener("click", () => {
-        document.getElementById("mTitle").textContent = `${el.name} (${el.sym}) — Z = ${el.z}`;
-        document.getElementById("mBody").innerHTML =
-          `Periode: ${el.row} | Golongan: ${el.col} | Blok: ${el.blk}<br>` +
-          `Konfigurasi: <code>${el.cfg}</code><br>` +
-          `Jari-jari empiris: ${el.radius} pm | Elektronegativitas: ${el.en || "N/A"}`;
-        modal.classList.add("open");
-      });
-      ptGrid.appendChild(btn);
-    });
-    document.getElementById("mClose").onclick = () => modal.classList.remove("open");
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
-
-    document.querySelectorAll("#filterBar button[data-filter]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filterBar button[data-filter]").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const f = btn.dataset.filter;
-        document.querySelectorAll(".pt-grid .el").forEach((el) => {
-          el.classList.toggle("dim", f !== "all" && el.dataset.blk !== f);
-        });
-      });
-    });
-
-    // Grafik Tren
-    new Chart(document.getElementById("trendChart"), {
-      type: "line",
-      data: {
-        labels: elements.map((e) => e.sym),
-        datasets: [
-          { label: "Jari-jari Atom (pm)", data: elements.map((e) => e.radius), borderColor: "#38bdf8", tension: 0.25 },
-          { label: "Elektronegativitas (Pauling)", data: elements.map((e) => e.en), borderColor: "#a78bfa", tension: 0.25 }
-        ]
-      },
-      options: { responsive: true, plugins: { legend: { labels: { color: "#eef2ff" } } } }
-    });
-
-    // 10 Contoh Soal
-    const soalData = [
-      ["Periode & golongan 1s² 2s² 2p⁶ 3s² 3p⁵?", "Periode 3, Golongan VIIA (17) karena kulit tertinggi 3 dan elektron valensi 7."],
-      ["Mengapa jari-jari K (Z=19) > Na (Z=11)?", "K memiliki 4 kulit elektron sedangkan Na memiliki 3 kulit."],
-      ["Urutan kenaikan energi ionisasi Mg, Al, Na?", "Na < Al < Mg (subkulit 3s² penuh pada Mg memberi kestabilan ekstra)."],
-      ["Elektronegativitas tertinggi: O, F, N, C?", "Fluor (F) dengan nilai ~3,98."],
-      ["Konfigurasi ion Ca²⁺ (Z=20)?", "[Ar] (1s² 2s² 2p⁶ 3s² 3p⁶) setelah melepas 2 elektron 4s²."],
-      ["Blok unsur Fe (Z=26)?", "Blok d karena pengisian terakhir berada pada 3d⁶."],
-      ["Perbedaan utama Mendeleev vs Moseley?", "Mendeleev memakai massa atom relatif; Moseley memakai nomor atom."],
-      ["Mengapa jari-jari Cl⁻ > Cl?", "Tolakan antar-elektron meningkat saat elektron bertambah pada inti yang sama."],
-      ["Nomor atom unsur Periode 4, Golongan IIA?", "20 (Kalsium, Ca)."],
-      ["Paling mudah membentuk ion negatif: S, Cl, Ar?", "Cl (afinitas elektron kuat, butuh 1 elektron menuju oktet)."]
-    ];
-    const soalList = document.getElementById("soalList");
-    soalData.forEach(([q, a], idx) => {
-      const div = document.createElement("div");
-      div.className = "qa-item";
-      div.innerHTML = `<strong>${idx + 1}. ${q}</strong><br><button class="btn" style="margin-top:6px;">Lihat Pembahasan</button><div class="answer">${a}</div>`;
-      const btn = div.querySelector("button");
-      const ans = div.querySelector(".answer");
-      btn.onclick = () => ans.classList.toggle("show");
-      soalList.appendChild(div);
-    });
-    document.getElementById("toggleAllAnswers").onclick = () => {
-      const all = [...document.querySelectorAll(".answer")];
-      const showAll = !all.every((el) => el.classList.contains("show"));
-      all.forEach((el) => el.classList.toggle("show", showAll));
-    };
-
-    // Kuis Interaktif
-    const quizData = [
-      { q: "Baris horizontal pada tabel periodik disebut...", opts: ["Golongan", "Periode", "Blok"], ans: 1 },
-      { q: "Unsur dengan elektronegativitas tertinggi adalah...", opts: ["Oksigen", "Fluor", "Klor"], ans: 1 },
-      { q: "Dalam satu periode ke kanan, jari-jari atom cenderung...", opts: ["Membesar", "Mengecil", "Tetap"], ans: 1 },
-      { q: "Elektron valensi N (Z=7) adalah...", opts: ["3", "5", "7"], ans: 1 },
-      { q: "Primary key paling tepat pada tabel unsur adalah...", opts: ["Warna", "Nomor Atom", "Fase"], ans: 1 }
-    ];
-    const quizContainer = document.getElementById("quizContainer");
-    const picked = new Array(quizData.length).fill(null);
-    quizData.forEach((item, qi) => {
-      const box = document.createElement("div");
-      box.className = "qa-item";
-      box.innerHTML = `<strong>${qi + 1}. ${item.q}</strong>`;
-      item.opts.forEach((opt, oi) => {
-        const b = document.createElement("button");
-        b.className = "quiz-opt";
-        b.textContent = opt;
-        b.onclick = () => {
-          picked[qi] = oi;
-          box.querySelectorAll(".quiz-opt").forEach((btn, idx) => {
-            btn.classList.remove("correct", "wrong");
-            if (idx === item.ans) btn.classList.add("correct");
-            else if (idx === oi) btn.classList.add("wrong");
-          });
-          const score = picked.reduce((acc, v, i) => acc + (v === quizData[i].ans ? 1 : 0), 0);
-          document.getElementById("quizScore").textContent = `Skor sementara: ${score} / ${quizData.length}`;
-        };
-        box.appendChild(b);
-      });
-      quizContainer.appendChild(box);
-    });
-  </script>
-</body>
-</html>
+          <h3 style="margin:0;">Grafik Tren Keperiodikan (Periode 2 & 3 Sampel)</h3>
+          <select id="trendSelect">
+            <option value="en">Keelektronegatifan (Pauling)</option>
+            <option value="ie">Energi Ionisasi ke
